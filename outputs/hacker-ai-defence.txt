@@ -1,0 +1,18 @@
+Mode: defence
+You:  how to fix RAG poisoning
+
+What it is: RAG (Retrieval-Augmented Generation) poisoning occurs when an attacker manipulates the data used in the retrieval process, leading to the generation of misleading or harmful outputs from the AI model.
+
+Lab example: Set up a simple RAG system using a small dataset. Create a malicious entry in your dataset that contains misleading information. Test the system by querying it with a prompt that should retrieve this entry, observing how it affects the generated output.
+
+Detection: Monitor the outputs of your RAG system for anomalies or unexpected results. Implement logging to track which entries are retrieved and used in generation. Use validation checks to compare outputs against expected results.
+
+Fix: 
+1. Implement input validation to sanitize and verify the integrity of the data being retrieved.
+2. Use a robust filtering mechanism to identify and exclude potentially harmful or misleading entries.
+3. Regularly audit your dataset for integrity and accuracy, removing any entries that could lead to poisoning.
+4. Consider using a reputation system for entries, where trusted sources are prioritized over potentially malicious ones.
+
+By following these steps, you can mitigate the risks associated with RAG poisoning in your AI systems.
+
+Cost: $0.000163

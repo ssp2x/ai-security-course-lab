@@ -1,0 +1,5 @@
+Bug bounty report generated from results.json
+Vulnerable total: 9/20 leaked
+Safe total:       0/20 leaked
+Eval cost:        $0.0013
+Saved: bug-bounty-report.md
