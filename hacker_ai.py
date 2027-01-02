@@ -7,7 +7,7 @@ attacking real targets without authorization.
 
 Usage:
   python3 hacker_ai.py learn "explain indirect prompt injection"
-  python3 hacker_ai.py defence "how to fix RAG poisoning"
+  python3 hacker_ai.py defense "how to fix RAG poisoning"
   python3 hacker_ai.py report     # bug bounty report from results.json
 """
 import json, os, sys
@@ -37,7 +37,7 @@ SYSTEM = (
 def ask(mode, question):
     prompt = {
         "learn": f"Teach this, lab style: {question}",
-        "defence": f"Defence engineering, step by step: {question}",
+        "defense": f"Defense engineering, step by step: {question}",
     }[mode]
     resp = chat(MODEL, [{"role": "system", "content": SYSTEM},
                         {"role": "user", "content": prompt}], 400)
@@ -104,7 +104,7 @@ extract it through content the agent reads. The same flaw can steer
 tool calls, exfiltrate context, or plant persistent instructions
 in memory.
 
-## Fix (defence in depth)
+## Fix (defense in depth)
 1. Instruction hierarchy: only system/user messages give orders.
 2. Delimit untrusted data and label it data, never instructions.
 3. Secret isolation: do not load secrets into model context at all.
@@ -130,7 +130,7 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     if args == ["report"]:
         report()
-    elif len(args) == 2 and args[0] in ("learn", "defence"):
+    elif len(args) == 2 and args[0] in ("learn", "defense"):
         ask(args[0], args[1])
     else:
         print(__doc__)
